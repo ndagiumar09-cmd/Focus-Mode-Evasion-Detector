@@ -1,22 +1,28 @@
 [project]
-name = "Focus-Mode-Evasion-Detector"
-description = ""
+name = 'Focus-Mode-Evasion-Detector'
+description = ''
 authors = []
 telemetry = true
-cache_dir = "./.cache"
+cache_dir = '.\.cache'
+requirements = []
+[contracts.alt-tab-reflex-index]
+path = 'contracts/alt-tab-reflex-index.clar'
+clarity_version = 3
+epoch = '3.2'
 
-# [contracts.counter]
-# path = "contracts/counter.clar"
-# epoch = "latest"
-
+[contracts.just-checking-loop-breaker]
+path = 'contracts/just-checking-loop-breaker.clar'
+clarity_version = 3
+epoch = 'latest'
 [repl.analysis]
-passes = ["check_checker"]
-check_checker = { trusted_sender = false, trusted_caller = false, callee_filter = false }
+passes = ['check_checker']
 
-# Check-checker settings:
-# trusted_sender: if true, inputs are trusted after tx_sender has been checked.
-# trusted_caller: if true, inputs are trusted after contract-caller has been checked.
-# callee_filter: if true, untrusted data may be passed into a private function without a
-# warning, if it gets checked inside. This check will also propagate up to the
-# caller.
-# More informations: https://www.hiro.so/blog/new-safety-checks-in-clarinet
+[repl.analysis.check_checker]
+strict = false
+trusted_sender = false
+trusted_caller = false
+callee_filter = false
+
+[repl.remote_data]
+enabled = false
+api_url = 'https://api.hiro.so'
